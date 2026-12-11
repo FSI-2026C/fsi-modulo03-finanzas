@@ -10,6 +10,7 @@ from .serializers import (
     EstadoFinancieroResponseSerializer,
     GenerarEstadoFinancieroRequestSerializer,
 )
+from .services import TransicionInvalidaError, avanzar_estado
 
 # Dataset de referencia coherente con database/seeds_simulacion_m1_m2.sql
 SIMULATED_EEFF_CATALOG = [
@@ -175,3 +176,33 @@ class EstadoFinancieroListCreateAPIView(APIView):
         }
         res_serializer = EstadoFinancieroResponseSerializer(nuevo)
         return Response(res_serializer.data, status=status.HTTP_201_CREATED)
+
+
+def _buscar_eeff(eeff_id: int):
+    return next((r for r in SIMULATED_EEFF_CATALOG if r["id"] == eeff_id), None)
+
+
+class EstadoFinancieroTransicionAPIView(APIView):
+    """Endpoints /api/v1/eeff/{id}/validar/ y /api/v1/eeff/{id}/aprobar/.
+
+    Aplican el ciclo de vida BORRADOR -> VALIDADO -> APROBADO sobre el dataset simulado.
+    La respuesta es el EEFF con su nuevo estado (no se persiste mientras se use la simulación).
+    """
+
+    estado_destino = ""
+
+    @extend_schema(
+        tags=["Estados Financieros"],
+        summary="Avanzar el ciclo de vida del Estado Financiero",
+        request=None,
+        responses={200: EstadoFinancieroResponseSerializer},
+    )
+    def post(self, request: Request, eeff_id: int) -> Response:
+        eeff = _buscar_eeff(eeff_id)
+        if eeff is None:
+            return Response({"detail": "Estado Financiero no encontrado."}, status=status.HTTP_404_NOT_FOUND)
+        try:
+            actualizado = avanzar_estado(eeff, self.estado_destino)
+        except TransicionInvalidaError as exc:
+            return Response({"detail": str(exc)}, status=status.HTTP_409_CONFLICT)
+        return Response(EstadoFinancieroResponseSerializer(actualizado).data, status=status.HTTP_200_OK)
