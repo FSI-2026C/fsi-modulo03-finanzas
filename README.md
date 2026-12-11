@@ -89,10 +89,10 @@ fsi-modulo03-finanzas/
 │
 ├── docs/
 │   ├── arquitectura/
-│   │   └── Propuesta_Arquitectura_Modulo_III.pdf
+│   │   └── Propuesta de Arquitectura — Módulo III.pdf
 │   │
 │   └── diccionario-datos/
-│       └── Diccionario_Modulo_III.xlsx
+│       └── Diccionario_Modulo_III_Actualizado.xlsx
 │
 ├── backend/          # Proyecto Django (API REST, lógica contable, OpenAPI, tests)
 ├── frontend/         # Aplicación React + TypeScript + Material UI
