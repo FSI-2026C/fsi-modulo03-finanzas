@@ -89,10 +89,10 @@ fsi-modulo03-finanzas/
 │
 ├── docs/
 │   ├── arquitectura/
-│   │   └── Propuesta_Arquitectura_Modulo_III.pdf
+│   │   └── Propuesta de Arquitectura — Módulo III.pdf
 │   │
 │   └── diccionario-datos/
-│       └── Diccionario_Modulo_III.xlsx
+│       └── Diccionario_Modulo_III_Actualizado.xlsx
 │
 ├── backend/          # Proyecto Django (API REST, lógica contable, OpenAPI, tests)
 ├── frontend/         # Aplicación React + TypeScript + Material UI
@@ -110,6 +110,7 @@ rama feature/* ──> GitHub Actions (tests/lint) ──> PR a develop ──> 
 ```
 
 - Ningún cambio se sube directamente a `main`.
+- Roles, ceremonias, Definition of Done y riesgos: [`docs/gestion/scrum-y-gestion.md`](docs/gestion/scrum-y-gestion.md).
 - El paso de `develop` a `main` requiere aprobar los criterios de la **Matriz de Aceptación** y pasar las pruebas unitarias y de integración.
 
 ---
@@ -120,18 +121,11 @@ rama feature/* ──> GitHub Actions (tests/lint) ──> PR a develop ──> 
 **Curso:** Fundamentos de Sistemas de Información — 2026-B  
 **Tribu:** 3 — Finanzas | **Grupo:** C | **Equipo:** 3  
 
-| Rol | Integrante asignado | Estado |
-|---|---|---|
-| **Product Owner** | Dávila Flores Mathias Dario | Activo |
-| **Scrum Master** *(interino)* | Dávila Flores Mathias Dario | Activo *(cubre ausencia temporal)* |
-| **QA / Pruebas** | Dávila Flores Mathias Dario | Activo |
-| **DevOps** | Dávila Flores Mathias Dario | Activo |
-| **Backend** | Quispe Diaz Sara Sofia | Activa |
-| **Frontend** | Quispe Diaz Sara Sofia | Activa |
-| **Arquitectura** | Quispe Diaz Sara Sofia | Activa |
-| **Patrones de diseño** | Quispe Diaz Sara Sofia | Activa |
-
-*Nota: El integrante Subia Huaicane Edson Fabricio (Scrum Master asignado originalmente) no se ha reportado a la fecha, por lo que los 8 roles del equipo son cubiertos activamente por Mathias Dávila y Sara Quispe para garantizar la continuidad del módulo.*
+| Integrante | Rol principal | Roles de apoyo | Estado |
+|---|---|---|---|
+| Dávila Flores Mathias Dario | Product Owner | QA, Matriz de Aceptación y DevOps (CI/CD) | Activo |
+| Quispe Diaz Sara Sofia | Backend / Frontend | Arquitectura y Patrones de Diseño | Activa |
+| Subia Huaicane Edson Fabricio | Scrum Master / Project Manager | Coordinación ágil, gestión de ramas y seguimiento del tablero | Activo |
 
 ---
 
