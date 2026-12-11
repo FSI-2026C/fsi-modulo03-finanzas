@@ -1,9 +1,10 @@
-name: CI — Módulo III Finanzas (Frontend Build)
+name: CI — Módulo III Finanzas
 
 on:
   pull_request:
     branches:
       - develop
+      - main
   workflow_dispatch:
 
 jobs:
@@ -28,3 +29,28 @@ jobs:
 
       - name: Instalar dependencias y compilar frontend
         run: npm ci && npm run build
+
+  backend-tests:
+    name: Pruebas Backend (Django REST)
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Ejecutar pruebas
+        run: python manage.py test
