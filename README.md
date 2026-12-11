@@ -122,11 +122,9 @@ rama feature/* ──> GitHub Actions (tests/lint) ──> PR a develop ──> 
 
 | Integrante | Rol principal | Roles de apoyo | Estado |
 |---|---|---|---|
-| Dávila Flores Mathias Dario | Product Owner / Scrum Master (interino) | QA, Matriz de Aceptación y DevOps (CI/CD) | Activo |
+| Dávila Flores Mathias Dario | Product Owner | QA, Matriz de Aceptación y DevOps (CI/CD) | Activo |
 | Quispe Diaz Sara Sofia | Backend / Frontend | Arquitectura y Patrones de Diseño | Activa |
-| Subia Huaicane Edson Fabricio | Scrum Master (asignación original) | — | Sin reporte actual |
-
-*Nota: Ante la falta de reporte del Scrum Master original, la coordinación ágil y gestión de ramas es asumida temporalmente por Mathias Dávila para garantizar la continuidad del equipo.*
+| Subia Huaicane Edson Fabricio | Scrum Master / Project Manager | Coordinación ágil, gestión de ramas y seguimiento del tablero | Activo |
 
 ---
 
