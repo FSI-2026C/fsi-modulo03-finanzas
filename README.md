@@ -110,6 +110,7 @@ rama feature/* ──> GitHub Actions (tests/lint) ──> PR a develop ──> 
 ```
 
 - Ningún cambio se sube directamente a `main`.
+- Roles, ceremonias, Definition of Done y riesgos: [`docs/gestion/scrum-y-gestion.md`](docs/gestion/scrum-y-gestion.md).
 - El paso de `develop` a `main` requiere aprobar los criterios de la **Matriz de Aceptación** y pasar las pruebas unitarias y de integración.
 
 ---
